@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🎄 2026 圣诞秘密派对邀请函</title>
+    <style>
+        /* 引入适合手绘温馨风格的字体 */
+        @import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+KuaiLe&family=Noto+Serif+SC:wght@500;700&display=swap');
+
+        :root {
+            --paper-bg: #fcf7eb;
+            --cover-bg: #274c3b;
+            --hand-red: #c84b31;
+            --hand-green: #2d5a43;
+            --hand-gold: #d99b26;
+            --ink-color: #3b302a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Noto Serif SC', serif;
+            /* 温暖手绘牛皮纸与水彩背景 */
+            background-color: #e8dec8;
+            background-image: 
+                radial-gradient(rgba(200, 75, 49, 0.08) 1px, transparent 0),
+                radial-gradient(rgba(45, 90, 67, 0.08) 1px, transparent 0);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+            color: var(--ink-color);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden; /* 禁止上下滑动 */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1600px; /* 3D翻书景深 */
+            cursor: pointer;
+        }
+
+        /* 手绘雪花飘落 */
+        .snowflakes {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .snowflake {
+            position: absolute;
+            top: -10%;
+            color: #fff;
+            text-shadow: 0 0 4px rgba(180, 150, 100, 0.4);
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* 书本整体容器 */
+        .book-wrapper {
+            position: relative;
+            width: 90vw;
+            max-width: 440px;
+            height: 82vh;
+            max-height: 680px;
+            z-index: 5;
+            transform-style: preserve-3d;
+            transition: transform 0.6s ease;
+        }
+
+        /* ================= 书本内页 (底页) ================= */
+        .book-inside {
+            position: absolute;
+            inset: 0;
+            background-color: var(--paper-bg);
+            /* 纸张微纹理 */
+            background-image: linear-gradient(to right, rgba(0,0,0,0.06) 0%, rgba(0,0,0,0) 6%);
+            /* 手绘感不规则圆角边框 */
+            border-radius: 6px 22px 22px 6px;
+            border: 2.5px solid var(--ink-color);
+            box-shadow: 
+                6px 8px 0px rgba(59, 48, 42, 0.18),
+                0 15px 35px rgba(0,0,0,0.2);
+            padding: 18px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+
+        /* 内页手绘虚线框 */
+        .book-inside::after {
+            content: "";
+            position: absolute;
+            inset: 7px;
+            border: 1.5px dashed var(--hand-gold);
+            border-radius: 4px 16px 16px 4px;
+            pointer-events: none;
+        }
+
+        /* 内页标题 */
+        .inside-header {
+            text-align: center;
+            border-bottom: 1.5px dashed rgba(59, 48, 42, 0.25);
+            padding-bottom: 8px;
+        }
+        .inside-header h2 {
+            font-family: 'Ma Shan Zheng', cursive;
+            color: var(--hand-red);
+            font-size: 1.65rem;
+            letter-spacing: 2px;
+        }
+
+        /* 基础信息手绘卡片 */
+        .hand-box {
+            background: #fffdf7;
+            border: 1.8px solid var(--ink-color);
+            border-radius: 14px 4px 14px 4px;
+            padding: 10px 12px;
+            box-shadow: 3px 3px 0px rgba(217, 155, 38, 0.35);
+            font-size: 0.84rem;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 6px;
+            line-height: 1.35;
+        }
+        .info-row:last-child { margin-bottom: 0; }
+        .info-row .icon { margin-right: 6px; font-size: 1rem; }
+        .info-row strong { color: var(--hand-green); }
+
+        /* 蜡笔色块 Dress Code */
+        .colors-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-top: 4px;
+        }
+        .crayon-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 1px 7px;
+            font-size: 0.75rem;
+            border: 1.2px solid var(--ink-color);
+            border-radius: 12px 4px 10px 4px;
+            background: #fff;
+        }
+        .swatch {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            border: 1px solid #555;
+        }
+
+        /* 菜单 & 礼物双栏 */
+        .two-cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .note-card {
+            background: #fff9eb;
+            border: 1.5px solid var(--ink-color);
+            border-radius: 4px 14px 4px 14px;
+            padding: 8px 10px;
+            font-size: 0.78rem;
+            line-height: 1.4;
+        }
+        .note-card h4 {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 1.05rem;
+            color: var(--hand-red);
+            margin-bottom: 3px;
+        }
+
+        /* 注意事项便利贴 */
+        .rules-note {
+            background: #fdf2ef;
+            border: 1.8px solid var(--hand-red);
+            border-radius: 12px;
+            padding: 10px 12px;
+            position: relative;
+        }
+        .rules-note h4 {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 1.1rem;
+            color: var(--hand-red);
+            margin-bottom: 5px;
+        }
+        .rules-note ol {
+            padding-left: 18px;
+            font-size: 0.77rem;
+            line-height: 1.42;
+        }
+        .rules-note li {
+            margin-bottom: 3px;
+        }
+
+        .inside-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            color: #7a6a5e;
+            padding-top: 4px;
+        }
+        .close-hint {
+            background: var(--hand-green);
+            color: #fff;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+        }
+
+        /* ================= 书本封面 (可3D翻转) ================= */
+        .book-cover {
+            position: absolute;
+            inset: 0;
+            background-color: var(--cover-bg);
+            /* 精装布纹质感 */
+            background-image: repeating-linear-gradient(
+                45deg,
+                rgba(255,255,255,0.03) 0px,
+                rgba(255,255,255,0.03) 2px,
+                transparent 2px,
+                transparent 6px
+            );
+            border-radius: 6px 22px 22px 6px;
+            border: 3px solid var(--ink-color);
+            box-shadow: 
+                inset 12px 0 18px rgba(0,0,0,0.35), /* 书脊阴影 */
+                8px 10px 20px rgba(0,0,0,0.35);
+            transform-origin: left center; /* 沿着左侧书脊翻开 */
+            transition: transform 1.1s cubic-bezier(0.645, 0.045, 0.355, 1);
+            transform-style: preserve-3d;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            text-align: center;
+            color: #fcf7eb;
+        }
+
+        /* 封面手绘金色双边框 */
+        .book-cover::before {
+            content: "";
+            position: absolute;
+            inset: 12px 12px 12px 22px;
+            border: 2px dashed var(--hand-gold);
+            border-radius: 4px 16px 16px 4px;
+            pointer-events: none;
+        }
+
+        /* 左侧书脊压痕线 */
+        .book-spine {
+            position: absolute;
+            left: 12px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: rgba(0,0,0,0.4);
+            box-shadow: 1px 0 0 rgba(255,255,255,0.15);
+        }
+
+        /* 封面翻开状态 */
+        .book-wrapper.open .book-cover {
+            transform: rotateY(-175deg);
+            pointer-events: none; /* 翻开后允许点击内页 */
+        }
+
+        /* 封面元素隐藏背面穿帮 */
+        .cover-front-content {
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .wreath-icon {
+            font-size: 4.2rem;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-6px) rotate(2deg); }
+        }
+
+        .cover-subtitle {
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            color: var(--hand-gold);
+            text-transform: uppercase;
+        }
+
+        .cover-title {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 2.5rem;
+            line-height: 1.25;
+            color: #fffdf7;
+            text-shadow: 2px 3px 0px var(--hand-red);
+        }
+
+        .cover-date-badge {
+            border: 1.5px solid var(--hand-gold);
+            padding: 5px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #fcf7eb;
+            background: rgba(217, 155, 38, 0.15);
+        }
+
+        /* 手绘火漆印章按钮 */
+        .wax-seal {
+            margin-top: 15px;
+            width: 78px;
+            height: 78px;
+            background: radial-gradient(circle at 30% 30%, #d9534f, #9e2a2b);
+            border-radius: 48% 52% 50% 50% / 52% 48% 52% 48%;
+            border: 3px solid #781c1d;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4), inset 0 0 8px rgba(255,255,255,0.25);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #fceabb;
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 1.15rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.07); }
+            100% { transform: scale(1); }
+        }
+
+        .tap-tip {
+            font-size: 0.85rem;
+            color: #e5d7b8;
+            margin-top: 6px;
+            letter-spacing: 1px;
+        }
+
+        /* 右上角悬浮手绘音乐按钮 */
+        .music-btn {
+            position: fixed;
+            top: 14px;
+            right: 14px;
+            z-index: 50;
+            background: #fffdf7;
+            border: 2px solid var(--ink-color);
+            border-radius: 20px 6px 20px 6px;
+            padding: 5px 12px;
+            font-size: 0.78rem;
+            font-weight: bold;
+            color: var(--ink-color);
+            box-shadow: 2px 3px 0px var(--ink-color);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+        .music-btn.playing .note-spin {
+            display: inline-block;
+            animation: spin 3s linear infinite;
+        }
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body onclick="handleScreenTap(event)">
+
+    <!-- ========================================================================= -->
+    <!-- 🎵 【音乐文件放置位置】                                                    -->
+    <!-- 1. 将《Silent Night Holy Night》音频文件重命名为 silent-night.mp3          -->
+    <!-- 2. 上传到 GitHub 仓库里（与本 index.html 放在同一个文件夹下即可）           -->
+    <!-- ========================================================================= -->
+    <audio id="bgMusic" src="silent-night.mp3" autoplay loop preload="auto"></audio>
+
+    <!-- 右上角音乐控制开关 -->
+    <div class="music-btn" id="musicBtn" onclick="toggleMusic(event)">
+        <span class="note-spin">🎵</span>
+        <span id="musicLabel">Silent Night</span>
+    </div>
+
+    <!-- 飘雪背景 -->
+    <div class="snowflakes" id="snowflakes"></div>
+
+    <!-- 书本式邀请函主体 -->
+    <div class="book-wrapper" id="book">
+        
+        <!-- 书本内页（翻开后看到的内容） -->
+        <div class="book-inside">
+            <div class="inside-header">
+                <h2>🎄 2026 圣诞秘密派对</h2>
+            </div>
+
+            <!-- 时间、地点、Dress Code -->
+            <div class="hand-box">
+                <div class="info-row">
+                    <span class="icon">🗓️</span>
+                    <div><strong>时间：</strong>17.12.2026（7:00 PM）</div>
+                </div>
+                <div class="info-row">
+                    <span class="icon">📍</span>
+                    <div><strong>地点：</strong>Jazz Suite @ VivaCity</div>
+                </div>
+                <div class="info-row">
+                    <span class="icon">👗</span>
+                    <div>
+                        <strong>Dress Code：</strong>
+                        <div class="colors-wrap">
+                            <span class="crayon-tag"><i class="swatch" style="background:#795548;"></i>棕色</span>
+                            <span class="crayon-tag"><i class="swatch" style="background:#2d5a43;"></i>绿色</span>
+                            <span class="crayon-tag"><i class="swatch" style="background:#c84b31;"></i>红色</span>
+                            <span class="crayon-tag"><i class="swatch" style="background:#f2c94c;"></i>黄色</span>
+                            <span class="crayon-tag"><i class="swatch" style="background:#f49ac2;"></i>粉色</span>
+                            <span class="crayon-tag"><i class="swatch" style="background:#ffffff;"></i>白色</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 菜单与礼物 -->
+            <div class="two-cols">
+                <div class="note-card">
+                    <h4>🍽️ Potluck 菜单</h4>
+                    一人请买一份食物与大家共享（饮料可以只买自己的）。
+                </div>
+                <div class="note-card">
+                    <h4>🎁 圣诞礼物</h4>
+                    圣诞老人请准备一份 <b>RM30-40</b> 以内的礼物给小主人。
+                </div>
+            </div>
+
+            <!-- 注意事项 -->
+            <div class="rules-note">
+                <h4>‼️ 秘密圣诞老人 · 注意事项</h4>
+                <ol>
+                    <li>圣诞老人会在第一天抽出谁是她的小主人。</li>
+                    <li>主办方会在随机的一天里帮你录视频给你的小主人，请对你的小主人说说话 / 鼓励她。</li>
+                    <li>视频会以<b>匿名的方式</b>录制，只有圣诞老人自己知道。</li>
+                    <li>圣诞老人会在指定位置自己录像。</li>
+                    <li>圣诞派对当晚会播出来！</li>
+                </ol>
+            </div>
+
+            <div class="inside-footer">
+                <span>✨ 期待与你相见</span>
+                <span class="close-hint">轻点合上封面 ↺</span>
+            </div>
+        </div>
+
+        <!-- 书本封面（初始状态） -->
+        <div class="book-cover">
+            <div class="book-spine"></div>
+            <div class="cover-front-content">
+                <div class="wreath-icon">🎄</div>
+                <div class="cover-subtitle">Secret Santa Invitation</div>
+                <h1 class="cover-title">圣诞秘密派对<br>专属邀请函</h1>
+                <div class="cover-date-badge">2026 · 12 · 17</div>
+                
+                <div class="wax-seal">
+                    <span>开启</span>
+                    <span style="font-size:0.75rem;">OPEN</span>
+                </div>
+                <div class="tap-tip">👆 轻点屏幕任意位置翻开</div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // 1. 生成手绘飘雪
+        const snowBox = document.getElementById('snowflakes');
+        for (let i = 0; i < 20; i++) {
+            const flake = document.createElement('div');
+            flake.className = 'snowflake';
+            flake.textContent = i % 2 === 0 ? '❄' : '✦';
+            flake.style.left = Math.random() * 100 + 'vw';
+            flake.style.fontSize = (Math.random() * 10 + 10) + 'px';
+            flake.style.animationDuration = (Math.random() * 5 + 6) + 's';
+            flake.style.animationDelay = (Math.random() * 4) + 's';
+            snowBox.appendChild(flake);
+        }
+
+        // 2. 音乐自动播放逻辑
+        const audio = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicBtn');
+        const musicLabel = document.getElementById('musicLabel');
+        let isPlaying = false;
+
+        function playAudio() {
+            if (isPlaying) return;
+            audio.play().then(() => {
+                isPlaying = true;
+                musicBtn.classList.add('playing');
+                musicLabel.textContent = 'Silent Night · 播放中';
+            }).catch(() => {
+                // 等待用户轻点屏幕时触发
+            });
+        }
+
+        // 页面加载时尝试自动播放（PC端或部分安卓端可直接成功）
+        window.addEventListener('DOMContentLoaded', playAudio);
+        // 兼容微信内置浏览器自动播放事件
+        document.addEventListener('WeixinJSBridgeReady', playAudio, false);
+
+        // 手动切换音乐开关
+        function toggleMusic(e) {
+            e.stopPropagation(); // 阻止触发翻书
+            if (isPlaying) {
+                audio.pause();
+                isPlaying = false;
+                musicBtn.classList.remove('playing');
+                musicLabel.textContent = 'Silent Night · 已暂停';
+            } else {
+                audio.play();
+                isPlaying = true;
+                musicBtn.classList.add('playing');
+                musicLabel.textContent = 'Silent Night · 播放中';
+            }
+        }
+
+        // 3. 轻点屏幕任意位置：翻开/合上书本 + 确保音乐播放
+        const book = document.getElementById('book');
+        function handleScreenTap(e) {
+            // 如果点的是右上角音乐按钮，不触发翻页
+            if (e.target.closest('#musicBtn')) return;
+
+            // 确保音乐开始播放
+            playAudio();
+
+            // 切换书本翻开与合上状态
+            book.classList.toggle('open');
+        }
+    </script>
+</body>
+</html>
